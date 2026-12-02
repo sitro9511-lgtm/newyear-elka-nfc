@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наряди свою ёлку — набор «Мерцающий лес» со скидкой −70%</title>
+<style>
+  :root{
+    --red:#d62828; --red-dark:#a61b1b; --gold:#ffc94d; --gold-deep:#e8a416;
+    --green:#0e5c3f; --ink:#1d2b26; --muted:#6b7a74; --bg:#0b2545;
+    --card:#ffffff; --cream:#fff8ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); line-height:1.6; font-size:16px; background:var(--bg);
+    background-image:radial-gradient(circle at 20% 10%, #123463 0%, transparent 45%),
+                     radial-gradient(circle at 85% 30%, #14365f 0%, transparent 40%),
+                     linear-gradient(180deg,#0b2545 0%, #0d2f57 55%, #103763 100%);
+    -webkit-text-size-adjust:100%; overflow-x:hidden;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* ── Гирлянда сверху ── */
+  .garland{display:flex;justify-content:center;gap:6%;padding:10px 12px 0;position:relative}
+  .garland .wire{position:absolute;top:6px;left:0;right:0;height:10px;border-bottom:2.5px solid #3a4f75;border-radius:0 0 50% 50%/0 0 10px 10px;max-width:720px;margin:0 auto}
+  .bulb{width:14px;height:20px;border-radius:50% 50% 45% 45%;position:relative;animation:blink 1.8s ease-in-out infinite;background:#ffd166;box-shadow:0 0 12px 3px rgba(255,209,102,.65)}
+  .bulb::before{content:"";position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:6px;height:6px;background:#2c3d5c;border-radius:2px}
+  .bulb:nth-child(2){background:#ef476f;box-shadow:0 0 12px 3px rgba(239,71,111,.6);animation-delay:.3s}
+  .bulb:nth-child(3){background:#06d6a0;box-shadow:0 0 12px 3px rgba(6,214,160,.6);animation-delay:.6s}
+  .bulb:nth-child(4){background:#118ab2;box-shadow:0 0 12px 3px rgba(17,138,178,.6);animation-delay:.9s}
+  .bulb:nth-child(5){background:#ffd166;animation-delay:1.2s}
+  .bulb:nth-child(6){background:#ef476f;animation-delay:1.5s}
+  .bulb:nth-child(7){background:#06d6a0;animation-delay:1.05s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+  /* ── Шапка ── */
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:12px 4px 4px;color:#fff}
+  .logo{font-weight:800;font-size:18px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+  .logo .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .cart{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 13px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .15s}
+  .cart:active{transform:scale(.96)}
+  .cart .cnt{background:var(--red);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;padding:0 5px}
+
+  /* ── Хиро ── */
+  .hero{text-align:center;color:#fff;padding:18px 6px 6px}
+  .hero .kicker{display:inline-block;background:rgba(255,201,77,.16);border:1px solid rgba(255,201,77,.55);color:var(--gold);font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:12px;letter-spacing:.4px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.75rem,7vw,2.7rem);line-height:1.18;color:#fff;margin-bottom:10px}
+  h1 .gold{color:var(--gold)}
+  .hero p.sub{color:#c9d6ea;font-size:clamp(.95rem,3.6vw,1.08rem);max-width:520px;margin:0 auto}
+
+  /* ── Ёлка ── */
+  .tree-stage{position:relative;margin:10px auto 0;max-width:420px;filter:drop-shadow(0 18px 40px rgba(0,0,0,.35))}
+  svg.tree{width:100%;height:auto;display:block}
+  .orn{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop .55s cubic-bezier(.2,1.6,.4,1) forwards, twinkle 2.4s ease-in-out infinite;animation-delay:var(--d), calc(var(--d) + .6s)}
+  .orn.star{animation-delay:2.5s, 3.1s}
+  @keyframes pop{0%{opacity:0;transform:scale(0) rotate(-40deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+  @keyframes twinkle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.55)}}
+  .lamp{opacity:0;animation:pop .4s forwards, twinkle 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;animation-delay:var(--d), calc(var(--d) + .4s)}
+  .again{display:block;margin:14px auto 0;background:transparent;border:1.5px dashed rgba(255,255,255,.5);color:#c9d6ea;font-size:13.5px;padding:8px 18px;border-radius:999px;cursor:pointer}
+  .again:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ── Снежинки ── */
+  .snow{position:fixed;top:-20px;z-index:3;pointer-events:none;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.6);animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate(0,-4vh) rotate(0)}100%{transform:translate(var(--dx),108vh) rotate(340deg)}}
+
+  /* ── Оффер ── */
+  .offer{margin:26px auto 0}
+  .offer-card{background:var(--card);border-radius:22px;padding:22px 20px 20px;box-shadow:0 24px 60px rgba(0,0,0,.4);position:relative;overflow:hidden}
+  .offer-card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,201,77,.14),transparent 40%);pointer-events:none}
+  .badge-sale{position:absolute;top:16px;right:16px;background:var(--red);color:#fff;font-weight:800;font-size:15px;padding:9px 13px;border-radius:14px;transform:rotate(6deg);box-shadow:0 6px 16px rgba(214,40,40,.4)}
+  .offer-card h2{font-family:Georgia,serif;font-size:clamp(1.25rem,5vw,1.6rem);color:var(--red-dark);line-height:1.25;margin-bottom:6px;padding-right:84px}
+  .offer-card .desc{color:#3b4a44;font-size:15px;margin-bottom:14px}
+  .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .price-new{font-size:clamp(2.1rem,8vw,2.9rem);font-weight:800;color:var(--red);letter-spacing:-.5px}
+  .price-old{font-size:19px;color:var(--muted);text-decoration:line-through}
+  .price-note{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+  .timer{display:flex;gap:8px;justify-content:flex-start;margin-bottom:18px}
+  .timer .cell{background:var(--cream);border:1.5px solid #f0dfba;border-radius:12px;padding:8px 10px;text-align:center;min-width:64px}
+  .timer .num{font-weight:800;font-size:20px;color:var(--red-dark);font-variant-numeric:tabular-nums}
+  .timer .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .timer-title{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;text-decoration:none;border:none;cursor:pointer;font-weight:800;border-radius:16px;transition:transform .15s, box-shadow .15s}
+  .btn-main{background:linear-gradient(180deg,var(--red),var(--red-dark));color:#fff;font-size:clamp(1.05rem,4.4vw,1.25rem);padding:17px 20px;box-shadow:0 12px 26px rgba(214,40,40,.45);animation:pulse 2.2s ease-in-out infinite}
+  .btn-main:hover{transform:translateY(-2px)}
+  @keyframes pulse{0%,100%{box-shadow:0 12px 26px rgba(214,40,40,.45)}50%{box-shadow:0 12px 40px rgba(214,40,40,.75);transform:scale(1.015)}}
+  .btn-ghost{background:#fff;border:2px solid var(--red);color:var(--red-dark);font-size:15.5px;padding:13px 18px;margin-top:10px}
+  .btn-ghost:hover{background:#fff5f5}
+  .stock{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+  .stock b{color:var(--red-dark)}
+
+  /* ── Траст ── */
+  .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .trust div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:#dbe6f5;font-size:12.8px;padding:10px 8px;text-align:center;line-height:1.45}
+  .trust b{color:var(--gold);display:block;font-size:14px;margin-bottom:2px}
+  @media (max-width:520px){.trust{grid-template-columns:1fr}.trust div{display:flex;gap:10px;align-items:center;text-align:left}.trust b{margin:0}}
+
+  /* ── Отзывы ── */
+  .reviews{margin-top:26px}
+  .rev{background:rgba(255,255,255,.96);border-radius:16px;padding:14px 16px;margin-bottom:10px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  .rev .who{font-weight:700;font-size:14px;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+  .rev .stars{color:var(--gold-deep);letter-spacing:2px;font-size:13px}
+  .rev p{font-size:14px;color:#3b4a44;margin-top:5px}
+
+  /* ── Финальная CTA ── */
+  .final{margin:26px 0 8px;text-align:center;color:#fff}
+  .final p{color:#c9d6ea;font-size:14.5px;margin:8px auto 16px;max-width:460px}
+
+  footer{padding:16px 0 30px;text-align:center;color:#8fa3c0;font-size:12px;line-height:1.6}
+
+  /* ── Тост ── */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#0e5c3f;color:#fff;padding:12px 20px;border-radius:14px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (prefers-reduced-motion:reduce){
+    .snow,.orn,.lamp,.bulb,.btn-main{animation:none!important;opacity:1!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="snow-layer" id="snowLayer"></div>
+
+<div class="wrap">
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <header class="top">
+    <div class="logo"><span class="dot"></span>Ёлка&amp;Шар</div>
+    <div class="cart" id="cartBtn" role="button" tabindex="0" aria-label="Корзина">🛒 <span>Корзина</span> <span class="cnt" id="cartCount">0</span></div>
+  </header>
+
+  <section class="hero">
+    <span class="kicker">✨ Магия NFC-метки сработала</span>
+    <h1>Ваша ёлка <span class="gold">ожила</span> —<br>и уже наряжена!</h1>
+    <p class="sub">Та, что на листе бумаги, больше не пустует. Осталась одна проблема: настоящая. Давайте нарядим и её — прямо сейчас и со скидкой.</p>
+  </section>
+
+  <div class="tree-stage">
+    <svg class="tree" viewBox="0 0 300 400" role="img" aria-label="Ёлка, наряжающаяся шариками">
+      <defs>
+        <radialGradient id="gRed" cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#ff9d8f"/><stop offset="55%" stop-color="#e03535"/><stop offset="100%" stop-color="#8f1414"/>
+        </radialGradient>
+        <radialGradient id="gGold" cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#fff3c4"/><stop offset="55%" stop-color="#ffc94d"/><stop offset="100%" stop-color="#c67f0e"/>
+        </radialGradient>
+        <radialGradient id="gBlue" cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#9fd8ff"/><stop offset="55%" stop-color="#2f7fd1"/><stop offset="100%" stop-color="#123c66"/>
+        </radialGradient>
+        <radialGradient id="gStar" cx="40%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#fff7d6"/><stop offset="60%" stop-color="#ffd166"/><stop offset="100%" stop-color="#e8a416"/>
+        </radialGradient>
+        <linearGradient id="gTree" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b8a5a"/><stop offset="55%" stop-color="#0e5c3f"/><stop offset="100%" stop-color="#083d2a"/>
+        </linearGradient>
+        <linearGradient id="gTree2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#23a56b"/><stop offset="60%" stop-color="#12694a"/><stop offset="100%" stop-color="#0a4a33"/>
+        </linearGradient>
+      </defs>
+
+      <!-- звезда -->
+      <g class="orn star">
+        <path d="M150 14 L160 48 L196 48 L167 69 L178 104 L150 83 L122 104 L133 69 L104 48 L140 48 Z" fill="url(#gStar)"/>
+        <circle cx="150" cy="66" r="34" fill="#ffd166" opacity=".22"/>
+      </g>
+
+      <!-- пушистые ярусы -->
+      <path d="M150 70 L222 158 L196 150 L236 208 L204 199 L248 262 L54 262 L96 199 L64 208 L104 150 L78 158 Z" fill="url(#gTree)"/>
+      <path d="M150 74 L214 156 L189 149 L229 207 L199 199 L242 260 L58 260 L101 199 L71 207 L111 149 L86 156 Z" fill="url(#gTree2)" opacity=".85"/>
+
+      <!-- снег на ярусах -->
+      <ellipse cx="112" cy="196" rx="30" ry="7" fill="#fff" opacity=".85"/>
+      <ellipse cx="196" cy="188" rx="26" ry="6" fill="#fff" opacity=".75"/>
+      <ellipse cx="150" cy="138" rx="22" ry="6" fill="#fff" opacity=".8"/>
+      <ellipse cx="82" cy="252" rx="34" ry="8" fill="#fff" opacity=".9"/>
+      <ellipse cx="222" cy="248" rx="30" ry="7" fill="#fff" opacity=".8"/>
+
+      <!-- ствол -->
+      <rect x="136" y="300" width="28" height="42" rx="6" fill="#6b4423"/>
+      <ellipse cx="150" cy="344" rx="86" ry="16" fill="#eaf2ff" opacity=".95"/>
+
+      <!-- гирлянда-нить -->
+      <path d="M96 150 Q150 190 204 150 Q150 230 88 208 M150 190 Q200 240 236 236" fill="none" stroke="#ffde8a" stroke-width="2" opacity=".5"/>
+
+      <!-- лампочки -->
+      <circle class="lamp" style="--d:.6s"  cx="104" cy="158" r="5" fill="#06d6a0"/>
+      <circle class="lamp" style="--d:.8s"  cx="150" cy="176" r="5" fill="#ef476f"/>
+      <circle class="lamp" style="--d:1s"   cx="196" cy="158" r="5" fill="#118ab2"/>
+      <circle class="lamp" style="--d:1.2s" cx="86"  cy="210" r="5" fill="#ffd166"/>
+      <circle class="lamp" style="--d:1.4s" cx="214" cy="212" r="5" fill="#ef476f"/>
+      <circle class="lamp" style="--d:1.6s" cx="150" cy="238" r="5" fill="#06d6a0"/>
+      <circle class="lamp" style="--d:1.8s" cx="122" cy="256" r="5" fill="#118ab2"/>
+      <circle class="lamp" style="--d:2s"   cx="184" cy="254" r="5" fill="#ffd166"/>
+
+      <!-- шары -->
+      <g class="orn" style="--d:.9s"><circle cx="118" cy="180" r="11" fill="url(#gRed)"/><ellipse cx="114" cy="176" rx="4" ry="3" fill="#fff" opacity=".7"/></g>
+      <g class="orn" style="--d:1.15s"><circle cx="184" cy="182" r="11" fill="url(#gGold)"/><ellipse cx="180" cy="178" rx="4" ry="3" fill="#fff" opacity=".8"/></g>
+      <g class="orn" style="--d:1.4s"><circle cx="150" cy="152" r="9" fill="url(#gBlue)"/><ellipse cx="147" cy="149" rx="3.4" ry="2.6" fill="#fff" opacity=".75"/></g>
+      <g class="orn" style="--d:1.65s"><circle cx="96" cy="232" r="12" fill="url(#gGold)"/><ellipse cx="92" cy="228" rx="4.4" ry="3.2" fill="#fff" opacity=".8"/></g>
+      <g class="orn" style="--d:1.9s"><circle cx="204" cy="236" r="12" fill="url(#gRed)"/><ellipse cx="200" cy="232" rx="4.4" ry="3.2" fill="#fff" opacity=".7"/></g>
+      <g class="orn" style="--d:2.15s"><circle cx="150" cy="216" r="10" fill="url(#gBlue)"/><ellipse cx="147" cy="213" rx="3.6" ry="2.8" fill="#fff" opacity=".75"/></g>
+      <g class="orn" style="--d:2.4s"><circle cx="124" cy="266" r="11" fill="url(#gBlue)"/><ellipse cx="121" cy="263" rx="4" ry="3" fill="#fff" opacity=".7"/></g>
+      <g class="orn" style="--d:2.65s"><circle cx="178" cy="270" r="11" fill="url(#gGold)"/><ellipse cx="174" cy="266" rx="4" ry="3" fill="#fff" opacity=".8"/></g>
+      <g class="orn" style="--d:2.9s"><circle cx="150" cy="290" r="10" fill="url(#gRed)"/><ellipse cx="147" cy="287" rx="3.6" ry="2.8" fill="#fff" opacity=".7"/></g>
+    </svg>
+    <button class="again" id="againBtn">🎄 Нарядить ещё раз</button>
+  </div>
+
+  <!-- ОФФЕР -->
+  <section class="offer">
+    <div class="offer-card">
+      <span class="badge-sale">−70%</span>
+      <h2>Набор «Мерцающий лес»</h2>
+      <p class="desc">24 стеклянных шара с мерцающим покрытием + LED-гирлянда 5 м с батарейным блоком. Ваша настоящая ёлка будет светиться даже без основной подсветки.</p>
+      <div class="price-row"><span class="price-new">890 ₽</span><span class="price-old">2 990 ₽</span></div>
+      <p class="price-note">цена новогодней распродажи · доставка 1–2 дня</p>
+
+      <p class="timer-title">До Нового года осталось:</p>
+      <div class="timer">
+        <div class="cell"><div class="num" id="tD">—</div><div class="lbl">дней</div></div>
+        <div class="cell"><div class="num" id="tH">—</div><div class="lbl">часов</div></div>
+        <div class="cell"><div class="num" id="tM">—</div><div class="lbl">минут</div></div>
+        <div class="cell"><div class="num" id="tS">—</div><div class="lbl">секунд</div></div>
+      </div>
+
+      <a class="btn btn-main" id="buyBtn" href="https://www.ozon.ru/search/?text=%D1%91%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D1%88%D0%B0%D1%80%D1%8B" target="_blank" rel="noopener">🎁 Забрать со скидкой −70%</a>
+      <button class="btn btn-ghost" id="addBtn">＋ Добавить в корзину за 890 ₽</button>
+      <p class="stock">🔥 Сегодня уже забрали <b>47 человек</b> · осталось <b>23 набора</b> по этой цене</p>
+
+      <div class="trust">
+        <div><b>1–2 дня</b>доставка курьером до двери</div>
+        <div><b>30 дней</b>возврат без объяснений</div>
+        <div><b>4.8 ★</b>средняя оценка наборов</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section class="reviews">
+    <div class="rev"><div class="who"><span>Марина, Барнаул</span><span class="stars">★★★★★</span></div><p>«Повесили с детьми за вечер — ёлка как из фильма. Шарики правда мерцают, гирлянда яркая».</p></div>
+    <div class="rev"><div class="who"><span>Дмитрий</span><span class="stars">★★★★★</span></div><p>«Заказал 2 набора: себе и маме. Доставили на следующий день, ничего не разбилось».</p></div>
+    <div class="rev"><div class="who"><span>Анна</span><span class="stars">★★★★☆</span></div><p>«За эти деньги — отлично. Смотрится дороже, чем есть. Кнопку на гирлянде сразу ищите на проводе».</p></div>
+  </section>
+
+  <div class="final">
+    <a class="btn btn-main" href="https://www.ozon.ru/search/?text=%D1%91%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D0%B5%20%D1%88%D0%B0%D1%80%D1%8B" target="_blank" rel="noopener">🎄 Перейти к наборам →</a>
+    <p>Метка записана в теге у вашей бумажной ёлки. Коснулся — ёлка нарядилась, коснулся ещё раз — и настоящая тоже.</p>
+  </div>
+
+  <footer>
+    Ёлка&amp;Шар · новогодний демо-магазин<br>
+    Учебный кейс курса ИМК: NFC-метка как инновационная маркетинговая коммуникация, 2026
+  </footer>
+</div>
+
+<div class="toast" id="toast">Готово!</div>
+
+<script>
+  // ── Снежинки ──
+  (function(){
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var layer=document.getElementById("snowLayer");
+    for(var i=0;i<38;i++){
+      var s=document.createElement("span");
+      s.className="snow";
+      var size=(7+Math.random()*10);
+      s.textContent=Math.random()<0.7?"❄":"❅";
+      s.style.left=(Math.random()*100)+"vw";
+      s.style.fontSize=size+"px";
+      s.style.opacity=(0.35+Math.random()*0.6).toFixed(2);
+      s.style.setProperty("--dx",(Math.random()*120-60)+"px");
+      s.style.animationDuration=(6+Math.random()*9)+"s";
+      s.style.animationDelay=(-Math.random()*12)+"s";
+      layer.appendChild(s);
+    }
+  })();
+
+  // ── Таймер до Нового года ──
+  (function(){
+    var el={d:document.getElementById("tD"),h:document.getElementById("tH"),m:document.getElementById("tM"),s:document.getElementById("tS")};
+    function tick(){
+      var now=new Date();
+      var ny=new Date(now.getFullYear()+1,0,1,0,0,0);
+      if(now.getMonth()===11&&now.getDate()>=31&&now.getHours()>=0){/*always next Jan 1*/}
+      var diff=ny-now;
+      var d=Math.floor(diff/86400000);
+      var h=Math.floor(diff%86400000/3600000);
+      var m=Math.floor(diff%3600000/60000);
+      var sec=Math.floor(diff%60000/1000);
+      el.d.textContent=d; el.h.textContent=h; el.m.textContent=m; el.s.textContent=sec;
+    }
+    tick(); setInterval(tick,1000);
+  })();
+
+  // ── Корзина + тост ──
+  (function(){
+    var count=0;
+    var cnt=document.getElementById("cartCount");
+    var toast=document.getElementById("toast");
+    var tTimer=null;
+    function show(msg){
+      toast.textContent=msg;
+      toast.classList.add("show");
+      clearTimeout(tTimer);
+      tTimer=setTimeout(function(){toast.classList.remove("show")},2600);
+    }
+    function add(){
+      count++; cnt.textContent=count;
+      show(count===1?"Добавлено: 1 набор в корзине 🛒":"В корзине наборов: "+count+" 🛒");
+    }
+    document.getElementById("addBtn").addEventListener("click",add);
+    var cart=document.getElementById("cartBtn");
+    function openCart(){
+      show(count===0?"Корзина пуста — самое время исправить 😉":"В корзине наборов: "+count+". Оформляем со скидкой −70%!");
+    }
+    cart.addEventListener("click",openCart);
+    cart.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openCart()}});
+
+    // ── Нарядить заново: перезапуск анимаций шаров ──
+    document.getElementById("againBtn").addEventListener("click",function(){
+      document.querySelectorAll(".orn,.lamp").forEach(function(el){
+        el.style.animation="none";
+        void el.offsetWidth;
+        el.style.animation="";
+      });
+      show("Ёлка нарядилась снова ✨");
+    });
+  })();
+</script>
+</body>
+</html>
